@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPD Request Form</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background-color: var(--tg-theme-bg-color); color: var(--tg-theme-text-color); padding: 20px; }
+        input, textarea, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+        button { background-color: var(--tg-theme-button-color); color: var(--tg-theme-button-text-color); border: none; font-weight: bold; cursor: pointer; }
+        label { font-size: 14px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h3>New NPD Initiative</h3>
+    <label>Client Name</label>
+    <input type="text" id="client" placeholder="e.g. Haldirams">
+    
+    <label>Product Name</label>
+    <input type="text" id="product" placeholder="e.g. Frozen Rasmalai">
+    
+    <label>Product Description</label>
+    <textarea id="desc" rows="3"></textarea>
+    
+    <label>Target Price (₹)</label>
+    <input type="number" id="price" placeholder="Optional">
+    
+    <label>Sample Quantity</label>
+    <input type="text" id="qty" placeholder="e.g. 5kg">
+
+    <button id="submitBtn">Submit Request</button>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Opens the app to full height
+
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            const data = {
+                client: document.getElementById('client').value,
+                product: document.getElementById('product').value,
+                desc: document.getElementById('desc').value,
+                price: document.getElementById('price').value,
+                qty: document.getElementById('qty').value,
+                user: tg.initDataUnsafe.user?.first_name || "Unknown"
+            };
+
+            if(!data.client || !data.product) {
+                alert("Please fill in Client and Product names.");
+                return;
+            }
+
+            tg.sendData(JSON.stringify(data)); // Sends data back to your Bot
+            tg.close();
+        });
+    </script>
+</body>
+</html>
